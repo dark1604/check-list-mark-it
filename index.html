@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Самооцінювання з інформатики</title>
+  <style>
+    :root {
+      --bg: #f4f4f5;
+      --card-bg: #ffffff;
+      --text: #18181b;
+      --text-muted: #71717a;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --border: #e4e4e7;
+      --accent-bg: #ecfdf5;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 720px;
+      width: 100%;
+      padding-bottom: 120px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .input-group {
+      background: var(--card-bg);
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .input-field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-field.full-width {
+      grid-column: span 2;
+    }
+
+    .input-field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .input-field input {
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.2s;
+      background-color: var(--bg);
+    }
+
+    .input-field input:focus {
+      border-color: var(--primary);
+      background-color: var(--card-bg);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: var(--card-bg);
+    }
+
+    .option:hover {
+      border-color: #a7f3d0;
+      background: #f0fdf4;
+    }
+
+    .option.checked {
+      border-color: var(--primary);
+      background: var(--accent-bg);
+    }
+
+    .option input {
+      display: none;
+    }
+
+    .custom-checkbox {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      margin-right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .option.checked .custom-checkbox {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .option.checked .custom-checkbox::after {
+      content: '✓';
+      color: white;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .option-text {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .score-card {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 40px);
+      max-width: 680px;
+      background: #18181b;
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 20px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      gap: 20px;
+    }
+
+    .score-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .score-title {
+      font-size: 0.85rem;
+      color: #a1a1aa;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .score-number-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .score-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .score-level {
+      font-size: 1rem;
+      color: #e4e4e7;
+      font-weight: 500;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+    
+    .btn-secondary {
+      background: #e4e4e7;
+      color: #3f3f46;
+      margin-top: 12px;
+    }
+    
+    .btn-secondary:hover {
+      background: #d4d4d8;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+      padding: 20px;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay.show .modal-content {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .modal-data {
+      background: var(--bg);
+      padding: 20px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+    }
+
+    .data-row {
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .data-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .data-label {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .data-value {
+      font-weight: 600;
+      color: var(--text);
+    }
+    
+    .data-value.highlight {
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .screenshot-hint {
+      background: #fef3c7;
+      border: 2px dashed #f59e0b;
+      color: #b45309;
+      padding: 16px;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 24px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .screenshot-hint span {
+      font-size: 1.5rem;
+    }
+
+    .toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #10b981;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .input-group {
+        grid-template-columns: 1fr;
+      }
+      .input-field.full-width {
+        grid-column: span 1;
+      }
+      .score-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn {
+        width: 100%;
+        display: block;
+      }
+      .modal-content {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast">✓ Текст скопійовано!</div>
+
+  <div class="container">
+    <header>
+      <h1>Мій прогрес на уроці</h1>
+      <p>Універсальний чек-ліст самооцінювання з інформатики</p>
+    </header>
+
+    <div class="input-group">
+      <div class="input-field">
+        <label for="student-name">Прізвище та Ім'я</label>
+        <input type="text" id="student-name" placeholder="Прізвище Ім'я">
+      </div>
+      <div class="input-field">
+        <label for="student-class">Клас</label>
+        <input type="text" id="student-class" placeholder="Наприклад: 7">
+      </div>
+      <div class="input-field full-width">
+        <label for="lesson-topic">Вид роботи</label>
+        <input type="text" id="lesson-topic" placeholder="Презентація, урок, дизайн...">
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔍 Підготовка та пошук інформації</div>
+      <div class="options">
+        <label class="option">
+          <input type="checkbox" class="calc-check" value="1">
+          <div class="custom-checkbox"></div>
+          <span class="option-text">Я уважно ознайомився(лася) із завданням та зрозумів(ла), що потрібно зробити.</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" class="calc-check" value="1">
+          <div class="custom-checkbox"></div>
+          <span class="option-text">Я самостійно знайшов(ла) та підготував(ла) потрібну інформацію/матеріали.</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" class="calc-check" value="1">
+          <div class="custom-checkbox"></div>
+          <span class="option-text">Я критично оцінив(ла) знайдені дані (перевірив джерела, відкинув зайве).</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🛠 Створення цифрового продукту</div>
+      <div class="options">
+        <label class="option">
+          <input type="checkbox" class="calc-check" value="1">
+          <div class="custom-checkbox"></div>
+          <span class="option-text">Я виконав(ла) базову частину роботи (набрав текст, створив таблицю, написав код тощо).</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" class="calc-check" value="1">
+          <div class="custom-checkbox"></div>
+          <span class="option-text">Мій цифровий продукт відповідає всім головним вимогам вчителя.</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" class="calc-check" value="1">
+          <div class="custom-checkbox"></div>
+          <span class="option-text">Я раціонально використовував(ла) інструменти (шаблони, формули, гарячі клавіші).</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">✨ Оптимізація та творчість</div>
+      <div class="options">
+        <label class="option">
+          <input type="checkbox" class="calc-check" value="1">
+          <div class="custom-checkbox"></div>
+          <span class="option-text">Я перевірив(ла) свою роботу перед здачею (вичитав текст, протестував код/модель).</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" class="calc-check" value="1">
+          <div class="custom-checkbox"></div>
+          <span class="option-text">Я самостійно знайшов(ла) та виправив(ла) виявлені помилки/недоліки.</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" class="calc-check" value="1">
+          <div class="custom-checkbox"></div>
+          <span class="option-text">Я підійшов(ла) до завдання творчо (покращив дизайн, додав власні ідеї чи фішки).</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🛡 Доброчесність, безпека та фінал</div>
+      <div class="options">
+        <label class="option">
+          <input type="checkbox" class="calc-check" value="1">
+          <div class="custom-checkbox"></div>
+          <span class="option-text">Я дотримувався(лася) академічної доброчесності (робив сам, вказував джерела).</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" class="calc-check" value="1">
+          <div class="custom-checkbox"></div>
+          <span class="option-text">Я безпечно використовував ШІ як помічника АБО виконав усе повністю самостійно.</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" class="calc-check" value="1">
+          <div class="custom-checkbox"></div>
+          <span class="option-text">Я встиг(ла) зберегти результат у правильному форматі та відправити його вчителю.</span>
+        </label>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="score-card">
+    <div class="score-info">
+      <div class="score-title">Твоя орієнтовна оцінка</div>
+      <div class="score-number-wrap">
+        <div class="score-number" id="score-val">1</div>
+        <div class="score-level" id="score-level">Початковий рівень</div>
+      </div>
+    </div>
+    <button class="btn" onclick="openModal()">Відправити вчителю</button>
+  </div>
+
+  <!-- Модальне вікно -->
+  <div class="modal-overlay" id="result-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Твій результат 🎯</h2>
+      </div>
+      
+      <div class="modal-data">
+        <div class="data-row">
+          <span class="data-label">Учень / Учениця:</span>
+          <span class="data-value" id="m-name"></span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Клас:</span>
+          <span class="data-value" id="m-class"></span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Тема роботи:</span>
+          <span class="data-value" id="m-topic"></span>
+        </div>
+        <div class="data-row" style="margin-top: 16px;">
+          <span class="data-label">Орієнтовна оцінка:</span>
+          <span class="data-value highlight" id="m-score"></span>
+        </div>
+      </div>
+
+      <div class="screenshot-hint">
+        <span>📸</span>
+        Зроби скріншот цього вікна та відправ вчителю в Google Classroom або месенджер!
+      </div>
+
+      <button class="btn" onclick="closeModal()">Закрити вікно</button>
+      <button class="btn btn-secondary" onclick="copyResultText()">Або скопіювати текстом</button>
+    </div>
+  </div>
+
+  <script>
+    // Слухаємо реальні події зміни чекбокса (працює завдяки тегу <label>)
+    document.querySelectorAll('.calc-check').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        const optionContainer = this.closest('.option');
+        
+        if (this.checked) {
+          optionContainer.classList.add('checked');
+        } else {
+          optionContainer.classList.remove('checked');
+        }
+        
+        calculateScore();
+      });
+    });
+
+    function calculateScore() {
+      const checkboxes = document.querySelectorAll('.calc-check');
+      let checkedCount = 0;
+      
+      checkboxes.forEach(cb => { 
+        if (cb.checked) checkedCount++; 
+      });
+
+      // Логіка оцінки: базовий 1 бал, якщо нічого не обрано. Максимум 12.
+      let finalScore = Math.max(1, checkedCount);
+      document.getElementById('score-val').innerText = finalScore;
+
+      const levelElement = document.getElementById('score-level');
+      if (finalScore <= 3) {
+        levelElement.innerText = "Початковий рівень";
+      } else if (finalScore <= 6) {
+        levelElement.innerText = "Середній рівень";
+      } else if (finalScore <= 9) {
+        levelElement.innerText = "Достатній рівень";
+      } else {
+        levelElement.innerText = "Високий рівень 🚀";
+      }
+    }
+
+    function openModal() {
+      const name = document.getElementById('student-name').value.trim() || "Не вказано";
+      const studentClass = document.getElementById('student-class').value.trim() || "Не вказано";
+      const topic = document.getElementById('lesson-topic').value.trim() || "Практична робота";
+      const score = document.getElementById('score-val').innerText;
+      const level = document.getElementById('score-level').innerText.replace(' 🚀', '');
+
+      document.getElementById('m-name').innerText = name;
+      document.getElementById('m-class').innerText = studentClass;
+      document.getElementById('m-topic').innerText = topic;
+      document.getElementById('m-score').innerText = `${score} балів (${level})`;
+
+      document.getElementById('result-modal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('result-modal').classList.remove('show');
+    }
+
+    function copyResultText() {
+      const name = document.getElementById('student-name').value.trim() || "Анонімний учень";
+      const studentClass = document.getElementById('student-class').value.trim() || "не вказано";
+      const topic = document.getElementById('lesson-topic').value.trim() || "Практична робота";
+      const score = document.getElementById('score-val').innerText;
+      const level = document.getElementById('score-level').innerText.replace(' 🚀', '');
+
+      const textToCopy = `📋 Рефлексія (Інформатика)\n👤 Учень: ${name} (${studentClass} клас)\n💻 Тема: ${topic}\n⭐ Оцінка: ${score} балів (${level})`;
+
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        closeModal();
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+      });
+    }
+
+    // Ініціалізація стартової оцінки при завантаженні сторінки
+    calculateScore();
+  </script>
+</body>
+</html>
